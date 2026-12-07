@@ -11,7 +11,7 @@
 
     <!-- Browser UI Color - Matches the default light/dark theme backgrounds -->
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)">
 
     <!-- Social Sharing (Open Graph & Twitter) - Uncomment and fill in to control how your page
          looks when shared on social platforms and in chat apps.
@@ -64,9 +64,33 @@
             </nav>
           </main>
           <footer>
+            <a href="document-of-integrity.pdf">Document of Integrity</a>
             <a href="privacy.html">Privacy Policy</a>
           </footer>
         </div>
     </div>
+
+    <script>
+      const today = new Date();
+      const isChristmasPeriod =
+        today.getMonth() === 11 && today.getDate() >= 1 && today.getDate() <= 26;
+
+      if (isChristmasPeriod) {
+        document.querySelector(".avatar").src = "images/xmas.png";
+
+        const snowflakes = document.createElement("div");
+        snowflakes.className = "snowflakes";
+        snowflakes.setAttribute("aria-hidden", "true");
+
+        for (const glyph of ["❅", "❅", "❆", "❄", "❅", "❆", "❄", "❅", "❆", "❄"]) {
+          const snowflake = document.createElement("div");
+          snowflake.className = "snowflake";
+          snowflake.textContent = glyph;
+          snowflakes.append(snowflake);
+        }
+
+        document.body.append(snowflakes);
+      }
+    </script>
   </body>
 </html>
