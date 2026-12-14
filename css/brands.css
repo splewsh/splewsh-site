@@ -7,12 +7,7 @@
 
 /* Shared button effects */
 .button,button {
-	transition:filter 0.2s ease,transform 0.2s ease;
-}
-
-.button:hover,button:hover {
-	filter:brightness(90%);
-	transform:translateY(-1px);
+	transition:filter 0.3s cubic-bezier(0.22,1,0.36,1),transform 0.3s cubic-bezier(0.22,1,0.36,1);
 }
 
 .icon {
@@ -22,19 +17,39 @@
 .button.button-default {
 	--button-text:#ffffff;
 	--button-background:#2457F5;
-	--button-border:1px solid #ffffff;
 }
 
-/* Brand-specific button styles */
-.button-discord {
+/* Brand quick styles */
+.quick-yt {
+	--button-text:#ffffff;
+	--button-background:#272727;
+}
+
+.quick-ko-fi {
+	--button-text:#202020;
+	--button-background:#fcfcfc;
+}
+
+.quick-discord {
 	--button-text:#ffffff;
 	--button-background:#5865F2;
 }
 
-.button-ko-fi {
+/* Brand button styles */
+.button-github {
 	--button-text:#ffffff;
 	--button-background:#000000;
-	--button-border:1px solid #FFFFFF;
+}
+
+.button-modrinth {
+	--button-text:#000000;
+	--button-background:#1BD96A;
+	--button-border:1px solid #122113;
+}
+
+.button-curseforge {
+    --button-text: #e5e5e5;
+    --button-background: #f16436;
 }
 
 .button-twitch {
@@ -42,14 +57,7 @@
 	--button-background:#9146ff;
 }
 
-.button-yt {
-	--button-text:#ffffff;
-	--button-background:#282828;
-	--button-border:1px solid #FFFFFF;
-}
-
 .button.vod-channel {
 	--button-text:#ffffff;
-	--button-background:#1d1a1a;
-	--button-border:1px solid #FFFFFF;
+	--button-background:#212121;
 }

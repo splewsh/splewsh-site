@@ -41,32 +41,65 @@
           <main>
             <img class="avatar avatar--rounded" src="images/avatar.png" alt="Splewsh" width="128" height="128" fetchpriority="high">
             <h1>Splewsh</h1>
-            <p>occasional gaming</p>
-
-            <nav class="button-stack" aria-label="Links">
-              <!-- Ko-fi -->
-              <a class="button button-ko-fi" href="https://kofi.splewsh.uk" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/ko-fi.svg" alt="Ko-fi Logo">Donate on Ko-Fi</a>
-
-              <!-- Merch -->
-              <a class="button button-default" href="https://shop.splewsh.uk" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-shopping-bag.svg" alt="Shopping Bag Icon">Merch</a>
-
-              <!-- Discord -->
-              <a class="button button-discord" href="https://discord.splewsh.uk" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/discord.svg" alt="Discord Logo">Discord</a>
-
-              <!-- YouTube -->
-              <a class="button button-yt" href="https://yt.splewsh.uk" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/youtube.svg" alt="YouTube Logo">YouTube</a>
-
-              <!-- Twitch -->
-              <a class="button button-twitch" href="https://twitch.splewsh.uk" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/twitch.svg" alt="Twitch Logo">Twitch</a>
-
-              <!-- VOD Channel -->
-              <a class="button button-youtube vod-channel" href="https://www.youtube.com/channel/UCyRMPHTjFH87NQdy9N88wMw" target="_blank" rel="noopener"><img src="images/icons/youtube.svg" alt="" class="icon">VOD Channel</a>
+            <p>occasional gaming<br>blog coming soon!</p>
+            <nav class="quick-stack" aria-label="Quick links">
+              <a class="quick quick-yt" href="https://yt.splewsh.uk" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/youtube.svg" alt="YouTube Logo"></a>
+              <a class="quick quick-ko-fi" href="https://kofi.splewsh.uk" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/ko-fi.svg" alt="Ko-fi Logo"></a>
+              <a class="quick quick-discord" href="https://discord.splewsh.uk" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/discord.svg" alt="Discord Logo"></a>
             </nav>
+            <nav class="button-stack" aria-label="Links">
+              <a class="button button-default" href="https://shop.splewsh.uk" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-shopping-bag.svg" alt="Shopping Bag Icon">Merch</a>
+              <a class="button button-youtube vod-channel" href="https://www.youtube.com/channel/UCyRMPHTjFH87NQdy9N88wMw" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/youtube.svg" alt="YouTube Logo">VOD Channel</a>
+              <a class="button button-modrinth" href="https://modrinth.com/user/Splewsh" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/modrinth.svg" alt="Modrinth Logo">Modrinth</a>
+              <a class="button button-curseforge" href="https://curseforge.com/members/Splewsh" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/curseforge.svg" alt="CurseForge Logo">CurseForge</a>
+              <a class="button button-github" href="https://github.com/splewsh" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/github.svg" alt="GitHub Logo">GitHub</a>
+              <a class="button button-twitch" href="https://twitch.splewsh.uk" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/twitch.svg" alt="Twitch Logo">Twitch</a>
+            </nav>
+            <span class="button-selector" aria-hidden="true"></span>
           </main>
           <footer>
             <a href="privacy.html">Privacy Policy</a>
           </footer>
         </div>
     </div>
+    <script>
+      const pointerHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+      const main = document.querySelector("main");
+      const selector = main.querySelector(".button-selector");
+
+      if (pointerHover.matches) {
+        let activeButton = null;
+        let hasPosition = false;
+
+        main.addEventListener("pointerover", (event) => {
+          if (!(event.target instanceof Element)) return;
+          const button = event.target.closest(".button, .quick, button");
+          if (!button || button === activeButton) return;
+
+          activeButton = button;
+          requestAnimationFrame(() => {
+            if (activeButton !== button) return;
+
+            const buttonRect = button.getBoundingClientRect();
+            const mainRect = main.getBoundingClientRect();
+            const inset = 5;
+
+            if (!hasPosition) selector.style.transition = "none";
+            selector.style.left = `${buttonRect.left - mainRect.left - inset}px`;
+            selector.style.top = `${buttonRect.top - mainRect.top - inset}px`;
+            selector.style.width = `${buttonRect.width + inset * 2}px`;
+            selector.style.height = `${buttonRect.height + inset * 2}px`;
+
+            if (!hasPosition) {
+              selector.offsetWidth;
+              selector.style.removeProperty("transition");
+              hasPosition = true;
+            }
+            selector.classList.add("is-visible");
+          });
+        });
+
+      }
+    </script>
   </body>
 </html>
